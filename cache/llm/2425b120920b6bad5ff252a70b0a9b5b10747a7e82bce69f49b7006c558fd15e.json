@@ -1,0 +1,7 @@
+{
+  "key": "2425b120920b6bad5ff252a70b0a9b5b10747a7e82bce69f49b7006c558fd15e",
+  "model": "claude-haiku-5-5",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-23T15:32:15.561Z",
+  "text": "Not quite yet, but you're close to understanding the idea! Adding the tops and the bottoms doesn't work for fractions, because the bottoms (the denominators) tell us the size of the pieces, and you can't add pieces of different sizes directly.\n\nThink about it this way: 3/4 is three quarters, and 5/6 is five sixths. Before we can add them, we need both fractions to be cut into pieces of the same size.\n\nHere's a question to start: what's a number that both 4 and 6 divide into evenly? Once you find one, we can rewrite both fractions using that common denominator."
+}

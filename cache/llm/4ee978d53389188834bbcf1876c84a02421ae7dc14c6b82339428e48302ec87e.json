@@ -1,0 +1,7 @@
+{
+  "key": "4ee978d53389188834bbcf1876c84a02421ae7dc14c6b82339428e48302ec87e",
+  "model": "claude-haiku-5-5",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-23T15:32:15.927Z",
+  "text": "Good effort, and you handled the steps after the first one well. Let's look at the very first line, though. When you see 5(y − 3), the 5 multiplies *both* terms inside the parentheses. What does 5(y − 3) become when you distribute?\n\nOnce you've rewritten that line, try solving again. Then check your answer by substituting it back into the original equation. If both sides match, you've got it."
+}

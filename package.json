@@ -1,0 +1,45 @@
+{
+  "name": "ai-tutor-quality-lab",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "validate": "tsx scripts/validate.ts",
+    "exam": "tsx scripts/exam.ts",
+    "lab": "tsx scripts/lab.ts",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.63.0",
+    "@preact/preset-vite": "2.10.6",
+    "@types/node": "22.20.8",
+    "eslint": "10.17.0",
+    "tsx": "4.23.16",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "@fontsource/andika": "5.3.1",
+    "@fontsource/kalam": "5.3.1",
+    "preact": "11.3.0",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "overrides": {
+    "playwright-core": "1.63.0"
+  }
+}

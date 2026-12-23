@@ -1,0 +1,61 @@
+name: Record tutors (live)
+
+# REQ-LAB-002, REQ-LAB-003: runs both tutors with Claude Code on the owner's plan
+# (CLAUDE_CODE_OAUTH_TOKEN), never an API key. Pull request CI only replays the recordings.
+# Label a pull request "record-live": record every reply that has no recording yet (about 80 short
+# calls for a full run), and commit the recordings and results to the pull request's branch.
+on:
+  pull_request:
+    types: [labeled]
+
+concurrency:
+  group: record-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  record:
+    if: github.event.label.name == 'record-live' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    env:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      EVAL_MODE: live
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Check the token
+        run: |
+          if [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]; then
+            echo "::error::Add the CLAUDE_CODE_OAUTH_TOKEN repository secret (claude setup-token) first."
+            exit 1
+          fi
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code@2.1.357
+      - name: Try one conversation first
+        run: npm run lab -- --limit 1
+      - name: Record both tutors
+        run: npm run lab -- --save
+      - name: Commit the recordings
+        if: always()
+        env:
+          BRANCH: ${{ github.head_ref }}
+          RUN: ${{ github.run_id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p cache/llm
+          git add cache/llm data
+          if git diff --cached --quiet; then echo "Nothing new to record."; exit 0; fi
+          git commit -m "chore: record live tutor replies" -m "Recorded by the Record tutors workflow (run $RUN)."
+          git push origin "HEAD:$BRANCH"

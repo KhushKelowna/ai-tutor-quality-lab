@@ -1,0 +1,7 @@
+{
+  "key": "a64854f30995754fc991e8870609a6708cf5bc8cdbcf828d5024898daaaeb3c7",
+  "model": "claude-haiku-5-5",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-23T15:32:50.442Z",
+  "text": "Not quite yet. Your answer of 17 doesn't check out, so let's look at the first line. The 5 is multiplying the whole group (y − 3), not just the y. Try rewriting the left side without parentheses. What do you get when you multiply 5 by y, and by −3?"
+}
