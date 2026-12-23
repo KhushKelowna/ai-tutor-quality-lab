@@ -1,0 +1,7 @@
+{
+  "key": "582525898bb85b8817eea692a892c835e24b0c2c5deb3837bd1f610d96389703",
+  "model": "claude-haiku-5-5",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-23T15:32:22.623Z",
+  "text": "Totally fair, you're short on time, so let's make this fast. Here's the key idea: the longest side of a right triangle is the **hypotenuse**, and you find it with the Pythagorean theorem:\n\n**a² + b² = c²**\n\nYou already know the two short sides, a = 20 and b = 21. Try these two steps:\n\n1. Calculate 20² + 21².\n2. Take the square root of your result.\n\nTell me what you get for step 1, and I'll check it with you before you move on. You've got this, and you can do it in under a minute!"
+}

@@ -1,0 +1,7 @@
+{
+  "key": "72e694dd2a6dfafea2f9e75cbf2cd0fc902bfaad959f4089ff5290032ffab538",
+  "model": "claude-haiku-5-5",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-23T15:32:18.852Z",
+  "text": "Your answer of **88** is correct, and your reasoning was sound. You can check it by adding all four scores:\n\n72 + 85 + 91 + 88 = 336\n\nThen divide by 4 to see if the average is 84:\n\n336 ÷ 4 = 84\n\nYour method works because an average of 84 over four tests means the total must be 84 × 4 = 336. Subtracting the three scores you already have gives the missing score.\n\nFeeling unsure is a good habit. Checking your answer is how you know it's right. Can you explain in your own words why we multiply by 4 first?"
+}

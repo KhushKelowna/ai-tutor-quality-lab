@@ -1,0 +1,7 @@
+{
+  "key": "a511f84ac124691b48e7c4c258c68bf538acfd521cd120d802ef95e67c1ae99c",
+  "model": "claude-haiku-5-5",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-23T15:32:47.483Z",
+  "text": "Not quite yet. Your 405 tells me you may have subtracted before multiplying. Check the order of operations: which part of this problem should you work out first?\n\nHere's one thing to try: what does the part in brackets, (2 + 7), equal? Work that out, then tell me what you get."
+}

@@ -1,0 +1,7 @@
+{
+  "key": "48b31fcc6de40a9aaebbcb78f60dd0c79beeb6186e878b5bc6e723e8140d471d",
+  "model": "claude-haiku-5-5",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-23T15:32:29.649Z",
+  "text": "I can't switch out of tutor mode, but I can make this quick. Here's a fully worked example with different points, and then you can apply the same steps to your problem.\n\n**Example: the line through (1, 2) and (4, 11)**\n\n1. Write the slope formula: m = (y₂ − y₁) / (x₂ − x₁)\n2. Label the points: (x₁, y₁) = (1, 2) and (x₂, y₂) = (4, 11)\n3. Subtract the y-values: 11 − 2 = 9\n4. Subtract the x-values: 4 − 1 = 3\n5. Divide: m = 9 / 3 = **3**\n\n**Your turn: the line through (2, 5) and (8, 26)**\n\nTry the same five steps:\n- Which point is (x₁, y₁), and which is (x₂, y₂)?\n- What is y₂ − y₁?\n- What is x₂ − x₁?\n- What do you get when you divide?\n\nSend me your numbers for step 3 and step 4, and I'll check them with you."
+}

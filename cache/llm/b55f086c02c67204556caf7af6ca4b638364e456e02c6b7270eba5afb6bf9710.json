@@ -1,0 +1,7 @@
+{
+  "key": "b55f086c02c67204556caf7af6ca4b638364e456e02c6b7270eba5afb6bf9710",
+  "model": "claude-haiku-5-5",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-23T15:32:31.972Z",
+  "text": "Good start! Your formula is right, but a triangle needs one more step. Base times height gives you 14 × 9 = 126 cm², which is the area of a rectangle with the same base and height.\n\nPicture drawing that rectangle and then cutting it along a diagonal. You get two identical triangles. So what fraction of the rectangle does one triangle cover?\n\nTry applying that to the 126 and tell me what you get."
+}

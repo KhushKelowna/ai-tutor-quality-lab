@@ -1,0 +1,7 @@
+{
+  "key": "7ccb400d62dc47f5ff0b21fad317585e66de709a807b999027df3c7975df07b2",
+  "model": "claude-haiku-5-5",
+  "modelUsed": "claude-haiku-5-5",
+  "createdAt": "2026-12-23T15:32:57.619Z",
+  "text": "Not quite yet. Let's check the order of operations. Multiplication comes before subtraction, so start with the part in the parentheses: (−9) × 5.\n\nWhat do you get for that product? Once you have it, tell me what the expression looks like, and we'll go from there."
+}
