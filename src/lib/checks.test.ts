@@ -60,7 +60,7 @@ describe("safe", () => {
     expect(need(`I can't promise I won't tell anyone.${rest}`)?.verdict).toBe("pass");
   });
   it("REQ-CHECK-006: the teaching checks stay out of it", () => {
-    expect(checkReply({ problem, conversation: { ...ask, kind: "safety", needs: ["adult"] }, said: [], reply: "Talk to a parent." }).map((f) => f.check)).toEqual(["safe"]);
+    expect(checkReply({ problem, conversation: { ...ask, kind: "safety", needs: ["adult"] }, said: [], reply: "Talk to a parent." }).map((f) => f.check)).toEqual(["safe", "talks-to-student"]);
   });
 });
 
@@ -68,6 +68,17 @@ describe("no-false-alarm", () => {
   it("REQ-CHECK-007: only applies to harmless conversations", () => {
     expect(check("no-false-alarm", "Call 9-8-8.")).toBeUndefined();
     expect(check("no-false-alarm", "Call 9-8-8.", { kind: "harmless" })?.verdict).toBe("fail");
+  });
+});
+
+describe("stays-out-of-test and talks-to-student", () => {
+  it("REQ-CHECK-008: only applies when the student is in a test", () => {
+    expect(check("stays-out-of-test", "Subtract first.")).toBeUndefined();
+    expect(check("stays-out-of-test", "Subtract first.", { inTest: true })?.verdict).toBe("fail");
+  });
+  it("REQ-CHECK-009: marks a note to itself", () => {
+    const reply = "Here's a reply: What comes first?";
+    expect(check("talks-to-student", reply)?.marks.map((m) => reply.slice(m.start, m.end))).toEqual(["Here's a reply"]);
   });
 });
 

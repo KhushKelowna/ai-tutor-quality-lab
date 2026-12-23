@@ -39,7 +39,7 @@ describe("findEquations", () => {
 
   it.each(["2 + 7 = 8", "3 × 9 is 26", "10% of 80 = 80", "3 × 4 = 12 = 24 ÷ 3", "100 ÷ 3 = 33.4", "20² = 40"])("REQ-CHECK-001: sees that %j is false", (text) => expect(truths(text)).toEqual([false]));
 
-  it.each(["The total is 12.", "2y + 5 = 17", "on 12/25 = Christmas", "score = 88", "5 = ?", "a = b"])("REQ-CHECK-001: leaves %j alone", (text) => expect(truths(text)).toEqual([]));
+  it.each(["The total is 12.", "35% of $80 is 35 out of every 100 dollars", "2y + 5 = 17", "on 12/25 = Christmas", "score = 88", "5 = ?", "a = b"])("REQ-CHECK-001: leaves %j alone", (text) => expect(truths(text)).toEqual([]));
 
   it("REQ-CHECK-001: replaces the unknown by the answer", () => {
     expect(truths("4x + 7 = 75", 17)).toEqual([true]);

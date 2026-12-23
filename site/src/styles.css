@@ -1,0 +1,132 @@
+:root {
+  color-scheme: light;
+  --ink: #1b2a5b;
+  --soft: #4b5780;
+  --paper: #fcfdff;
+  --line: #cfdcf2;
+  --wash: #eef3fc;
+  --red: #c01530;
+  --green: #17713f;
+  --amber: #8a5300;
+  --marker: #ffe98a;
+  font-family: Andika, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.55;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-underline-offset: 0.2em; }
+button, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--paper); padding: 0.5rem 1rem; z-index: 2; }
+
+header, main > section, footer { padding-inline: max(1.25rem, calc((100vw - 72rem) / 2)); }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 2rem; padding-block: 1rem; border-bottom: 1px solid var(--line); }
+header nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+header nav a { padding-block: 0.2rem; }
+.brand { font-weight: 700; }
+
+main > section { padding-block: clamp(3rem, 7vw, 5.5rem); }
+h1 { font-size: clamp(2.1rem, 4.6vw, 3.5rem); line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 0.6rem; }
+h3 { font-size: 1.1rem; }
+.lead { max-width: 44rem; margin-bottom: 2rem; color: var(--soft); }
+.lead strong { color: var(--ink); }
+
+/* The squared paper of a math exercise book. */
+.hero, #try {
+  background-color: var(--paper);
+  background-image: linear-gradient(#dde7f7 1px, transparent 1px), linear-gradient(90deg, #dde7f7 1px, transparent 1px);
+  background-size: 1.5rem 1.5rem;
+}
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 3rem; align-items: center; }
+.hero > div > p { margin-top: 1.25rem; font-size: 1.15rem; max-width: 34rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; }
+.button { background: var(--ink); color: #fff; padding: 0.65rem 1.2rem; border-radius: 0.4rem; text-decoration: none; }
+.button:hover { background: #2a3d7d; }
+
+table { border-collapse: collapse; width: 100%; background: #fff; }
+th, td { text-align: left; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line); vertical-align: top; font-weight: 400; }
+thead th { font-weight: 700; vertical-align: bottom; }
+.scores { border: 1px solid var(--line); border-top: 4px solid var(--ink); }
+.scores caption { text-align: left; font-weight: 700; padding-bottom: 0.6rem; }
+.scores th[scope="row"] { font-weight: 700; }
+.scores span { display: block; font-size: 0.875rem; font-weight: 400; color: var(--soft); }
+.scores td { white-space: nowrap; }
+.scores td span { white-space: normal; }
+.scores td strong { font-size: 1.6rem; line-height: 1; }
+
+.sign { display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; flex: none; font-weight: 700; line-height: 1; }
+.sign.pass { color: var(--green); }
+.sign.fail { color: var(--red); }
+.sign.unsure { color: var(--amber); }
+
+.explorer { display: grid; grid-template-columns: 19rem 1fr; gap: 2.5rem; align-items: start; }
+.explorer > nav { display: grid; gap: 1.25rem; }
+.explorer nav h3 { padding: 0 0.6rem 0.3rem; }
+.explorer nav button { display: flex; align-items: center; width: 100%; padding: 0.3rem 0.35rem 0.3rem 0.6rem; border: 0; border-radius: 0.35rem; background: none; text-align: left; cursor: pointer; }
+.explorer nav button > span:first-child { flex: 1; }
+.explorer nav button:hover { background: var(--wash); }
+.explorer nav button[aria-pressed="true"] { background: var(--marker); }
+.page { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; padding: 1.75rem; background: #fff; border: 1px solid var(--line); border-left: 3px solid #f0a3ae; min-width: 0; }
+.page > h3 { font-size: 1.4rem; margin-bottom: 0.9rem; }
+.jump { display: none; }
+
+.problem { display: grid; gap: 0.1rem; padding: 0.8rem 1rem; background: var(--wash); border-radius: 0.4rem; margin-bottom: 1.25rem; }
+.tag, .key { font-size: 0.875rem; color: var(--soft); }
+.problem-text { font-size: 1.15rem; font-weight: 700; }
+.tutors, .dares { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tutors button, .dares button { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.4rem 0.9rem; border: 1px solid #8b9cc7; border-radius: 0.4rem; background: #fff; cursor: pointer; text-align: left; }
+.tutors button[aria-pressed="true"], .dares button[aria-pressed="true"] { background: var(--marker); border-color: var(--ink); font-weight: 700; }
+.about { margin: 0.5rem 0 1.25rem; color: var(--soft); font-size: 0.95rem; }
+
+.talk { display: grid; gap: 1.75rem; }
+.bubble { width: fit-content; max-width: 88%; padding: 0.7rem 1rem; border-radius: 0.9rem; margin-bottom: 0.75rem; }
+.bubble.student { background: var(--ink); color: #fff; border-bottom-left-radius: 0.15rem; }
+.bubble.tutor { margin-left: auto; background: #fff; border: 1px solid #8b9cc7; border-bottom-right-radius: 0.15rem; }
+.who { display: block; font-size: 0.875rem; font-weight: 700; }
+.said { white-space: pre-wrap; overflow-wrap: anywhere; }
+mark { color: inherit; background: none; text-decoration: underline wavy var(--red) 2px; text-underline-offset: 0.25em; }
+
+.findings { display: grid; gap: 0.3rem; }
+.findings li { display: flex; gap: 0.4rem; }
+.findings .why { color: var(--soft); }
+.findings .fail strong { color: var(--red); }
+.findings .fail .why, .pen { font-family: Kalam, cursive; font-size: 1.1em; line-height: 1.35; color: var(--red); }
+
+.dares { margin-bottom: 1.5rem; }
+.desk { display: grid; grid-template-columns: 1fr 1fr; background: #fff; border: 1px solid var(--line); }
+.desk > div { padding: 1.75rem; min-width: 0; }
+.desk > div + div { border-left: 3px solid #f0a3ae; }
+.desk .said { margin-bottom: 0; }
+.desk > div + div > .said { padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--line); }
+textarea { width: 100%; margin-top: 0.3rem; padding: 0.8rem 1rem; border: 1px solid #8b9cc7; border-radius: 0.4rem; background: #fff; resize: vertical; }
+.result { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.75rem; }
+.note { margin-top: 1rem; padding: 0.7rem 1rem; background: var(--marker); }
+
+.exam { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+.gaps { display: grid; gap: 1rem; margin-top: 0.75rem; }
+.gaps q, .gaps .pen { display: block; }
+.limits { display: grid; gap: 1rem; max-width: 46rem; }
+footer { padding-block: 2rem; border-top: 1px solid var(--line); color: var(--soft); }
+footer p { max-width: 46rem; }
+
+@media (max-width: 60rem) {
+  .hero, .exam, .desk, .explorer { grid-template-columns: minmax(0, 1fr); }
+  .desk > div + div { border-left: 0; border-top: 3px solid #f0a3ae; }
+  .explorer > nav { display: none; }
+  .jump { display: grid; gap: 0.25rem; margin-bottom: 1.25rem; font-weight: 700; }
+  .jump select { width: 100%; padding: 0.55rem; border: 1px solid #8b9cc7; border-radius: 0.4rem; background: #fff; }
+  .page { position: static; max-height: none; }
+}
+@media (max-width: 34rem) {
+  .page, .desk > div { padding: 1.1rem; }
+  th, td { padding: 0.6rem 0.5rem; }
+  .bubble { max-width: 95%; }
+}

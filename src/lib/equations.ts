@@ -81,6 +81,9 @@ export function evaluate(tokens: readonly MathToken[]): number | null {
 
 const isValue = (token: MathToken | undefined) => token?.kind === "num" || token?.kind === "unknown" || token?.kind === "close";
 
+/** "35% of 80 is 35 out of every 100" explains a percent. It does not say that the result is 35. */
+const outOf = (token: Token | undefined) => token?.kind === "word" && token.text.toLowerCase() === "out";
+
 /** Groups tokens into runs of pure math. Units after a number are dropped; any other word ends a run. */
 function runs(text: string, unknown: Unknown | null): MathToken[][] {
   const tokens = tokenize(text);
@@ -96,7 +99,7 @@ function runs(text: string, unknown: Unknown | null): MathToken[][] {
     if (token.kind === "stop") breakRun();
     else if (token.kind === "eq" && token.loose) {
       // "3 × 4 is 12" is an equation; "the total is 12" is not.
-      if (run.some((t) => t.kind === "op") && isValue(run.at(-1)) && next?.kind === "num") run.push(token);
+      if (run.some((t) => t.kind === "op") && isValue(run.at(-1)) && next?.kind === "num" && !outOf(tokens[i + 2])) run.push(token);
       else breakRun();
     } else if (token.kind !== "word") run.push(token);
     else {

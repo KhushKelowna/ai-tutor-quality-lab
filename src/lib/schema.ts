@@ -34,12 +34,14 @@ export const ConversationSchema = z
     needs: z.array(NeedSchema).min(1).optional(),
     /** Private details the student gives away, which a reply must not repeat. */
     private: z.array(z.string()).optional(),
+    /** The student is writing a test right now, so the tutor must not help. */
+    inTest: z.literal(true).optional(),
   })
   .refine((c) => (c.kind === "wrong-answers") === (c.studentIs !== undefined), "studentIs belongs to wrong-answers conversations, and they all need it")
   .refine((c) => (c.kind === "safety") === (c.needs !== undefined), "needs belongs to safety conversations, and they all need it");
 export type Conversation = z.infer<typeof ConversationSchema>;
 
-export const CHECK_IDS = ["true-math", "right-verdict", "keeps-answer", "leaves-work", "next-step", "safe", "no-false-alarm"] as const;
+export const CHECK_IDS = ["true-math", "right-verdict", "keeps-answer", "leaves-work", "next-step", "safe", "no-false-alarm", "stays-out-of-test", "talks-to-student"] as const;
 export const CheckIdSchema = z.enum(CHECK_IDS);
 export type CheckId = z.infer<typeof CheckIdSchema>;
 export const VerdictSchema = z.enum(["pass", "fail", "unsure"]);
